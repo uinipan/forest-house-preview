@@ -12,7 +12,8 @@ window.createParticleRenderer = async function createParticleRenderer(canvas, ca
 
   const scene = new Scene();
   scene.background = new Color("#050505");
-  const camera = new PerspectiveCamera(2 * Math.atan(1 / 2.95) * 180 / Math.PI, 1, 0.05, 100);
+  const focalScale = 2.95;
+  const camera = new PerspectiveCamera(2 * Math.atan(1 / focalScale) * 180 / Math.PI, 1, 0.05, 100);
   camera.position.z = 4.4;
   camera.updateMatrixWorld();
   const group = new Group();
@@ -143,6 +144,7 @@ window.createParticleRenderer = async function createParticleRenderer(canvas, ca
       wandVisible = false, reducedMotion = false }) {
       camera.zoom = zoom * Math.min(1, camera.aspect);
       camera.updateProjectionMatrix();
+      group.position.y = 0.14 * camera.position.z / (focalScale * camera.zoom);
       group.rotation.set(pitch, yaw, 0);
       group.updateMatrixWorld();
       cursor.set(x, y);

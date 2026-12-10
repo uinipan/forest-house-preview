@@ -186,6 +186,7 @@ async function run() {
     density.value = String(Math.min(Number(density.value), Number(density.max)));
     displayPart();
     modelName.textContent = name;
+    modelName.title = name;
     canvas.setAttribute("aria-label", `${name}粒子模型`);
     customModel = isCustom;
     restoreModel.hidden = !isCustom;
