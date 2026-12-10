@@ -115,7 +115,7 @@ canvas[data-wand] { cursor: none; }
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 7px;
   width: 100%;
 }
