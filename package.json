@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "build:three": "esbuild three-runtime.mjs --bundle --format=iife --global-name=ForestThree --minify --banner:js='/* Three.js r182 (MIT), see THREE-LICENSE.txt. */ globalThis.GPUShaderStage ??= { VERTEX: 1, FRAGMENT: 2, COMPUTE: 4 };' --outfile=vendor/three-runtime.js"
+  },
+  "dependencies": {
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
