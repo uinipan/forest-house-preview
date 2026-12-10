@@ -11,7 +11,7 @@ window.createParticleRenderer = async function createParticleRenderer(canvas, ca
   await renderer.init();
 
   const scene = new Scene();
-  scene.background = new Color("#101b1c");
+  scene.background = new Color("#050505");
   const camera = new PerspectiveCamera(2 * Math.atan(1 / 2.95) * 180 / Math.PI, 1, 0.05, 100);
   camera.position.z = 4.4;
   camera.updateMatrixWorld();

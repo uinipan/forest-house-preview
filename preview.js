@@ -14,6 +14,27 @@ const controls = Object.fromEntries(
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const ease = (value, target, rate, dt) => value + (target - value) * -Math.expm1(-rate * dt);
 
+function enableFullscreen() {
+  const page = document.querySelector("#preview-page");
+  const toggle = document.querySelector("#fullscreen-toggle");
+  if (!document.fullscreenEnabled || typeof page.requestFullscreen !== "function") return;
+
+  function update() {
+    toggle.textContent = document.fullscreenElement === page ? "退出全屏" : "全屏";
+  }
+  toggle.hidden = false;
+  update();
+  document.addEventListener("fullscreenchange", update);
+  toggle.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement === page) await document.exitFullscreen();
+      else await page.requestFullscreen();
+    } catch {
+      toggle.textContent = "全屏不可用";
+    }
+  });
+}
+
 async function run() {
   const graphics = await window.createParticleRenderer(canvas, 150000);
   canvas.dataset.renderer = graphics.backend;
@@ -354,6 +375,7 @@ async function run() {
     requestAnimationFrame(frame);
   }
   frame(performance.now());
+  enableFullscreen();
   window.enableParticleRecording(canvas, message => { status.textContent = message; });
 }
 

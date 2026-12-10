@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#050505">
 <title>粒子预览</title>
 <link rel="stylesheet" href="style.css">
 <script src="vendor/three-runtime.js" defer></script>
@@ -15,13 +15,16 @@
 <script src="preview.js" defer></script>
 </head>
 <body>
-  <div class="page">
+  <div class="page" id="preview-page">
     <header class="page-header">
       <div class="page-title">
         <h1>粒子预览</h1>
         <span id="model-name" class="current-model">森林小屋</span>
       </div>
-      <a href="https://hologram-particles.vercel.app/">效果参考 <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <a href="https://hologram-particles.vercel.app/">效果参考 <span aria-hidden="true">↗</span></a>
+        <button id="fullscreen-toggle" class="ui-button" type="button" hidden>全屏</button>
+      </div>
     </header>
 
     <main>
@@ -29,87 +32,92 @@
         <div class="scene-display">
           <canvas aria-label="森林小屋粒子模型"></canvas>
         </div>
-        <div class="scene-notes">
-          <p id="interaction-hint">用鼠标或手指扫过小屋，点亮沿途粒子</p>
-          <div class="credits">
-            <a data-default-credit href="https://sketchfab.com/3d-models/forest-house-52429e4ef7bf4deda1309364a2cda86f">模型 © peachyroyalty</a>
-            <a data-default-credit href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
-          </div>
-        </div>
       </section>
-
-      <aside class="controls" aria-label="粒子预览设置">
-        <section class="control-section" aria-labelledby="model-controls-title">
-          <h2 id="model-controls-title">模型</h2>
-          <div class="button-row">
-            <input id="model-file" type="file" accept=".glb,model/gltf-binary" hidden>
-            <button id="replace-model" class="ui-button primary" type="button">替换模型</button>
-            <button id="restore-model" class="ui-button" type="button" hidden>恢复小屋</button>
-          </div>
-          <label id="model-parts-control" class="select-control" hidden>
-            <span>显示部件</span>
-            <select id="model-parts"><option value="all">全部</option></select>
-          </label>
-          <div id="animation-controls" class="animation-controls" hidden>
-            <button id="animation-play" class="ui-button" type="button">播放</button>
-            <label class="range-control">
-              <span>动画进度</span>
-              <input id="animation-time" type="range" min="0" step="0.01" value="0">
-            </label>
-          </div>
-        </section>
-
-        <section class="control-section" aria-labelledby="interaction-controls-title">
-          <h2 id="interaction-controls-title">交互</h2>
-          <label class="select-control">
-            <span>互动模式</span>
-            <select id="interaction"><option value="light">滑动点亮</option><option value="scatter">吹散漂浮</option></select>
-          </label>
-          <label class="range-control">
-            <span id="strength-label">亮度</span>
-            <input id="push" type="range" min="0" max="2.5" step="0.05" value="1">
-          </label>
-          <div id="scatter-range-control" class="range-control" hidden>
-            <label for="scatter-range">吹散范围</label><output for="scatter-range" id="scatter-range-value">50%</output>
-            <input id="scatter-range" type="range" min="15" max="100" step="5" value="50">
-          </div>
-        </section>
-
-        <section class="control-section" aria-labelledby="particle-controls-title">
-          <h2 id="particle-controls-title">粒子画面</h2>
-          <label class="select-control">
-            <span>配色</span>
-            <select id="palette"><option value="0">原贴图</option><option value="1">青蓝全息</option></select>
-          </label>
-          <div class="range-control">
-            <label for="density">粒子数量</label><output for="density" id="density-value">自动 · 75,000</output>
-            <input id="density" type="range" min="0" max="75" step="5" value="0">
-          </div>
-          <div class="paired-ranges">
-            <label class="range-control">
-              <span>粒径</span><input id="size" type="range" min="0.65" max="2.5" step="0.05" value="1.15">
-            </label>
-            <label class="range-control">
-              <span>浮动</span><input id="motion" type="range" min="0" max="2.5" step="0.05" value="0.8">
-            </label>
-          </div>
-          <div class="range-control">
-            <label for="auto-rotate">旋转速度</label><output for="auto-rotate" id="rotation-rate">停止</output>
-            <input id="auto-rotate" type="range" min="0" max="3" step="0.1" value="0">
-          </div>
-        </section>
-
-        <section class="control-section" aria-labelledby="record-controls-title">
-          <h2 id="record-controls-title">录像</h2>
-          <div class="button-row">
-            <button id="record-toggle" class="ui-button" type="button" disabled>开始录制</button>
-            <span id="record-time" aria-label="录制时长" hidden>00:00</span>
-            <a id="record-download" class="ui-button" hidden>下载录像</a>
-          </div>
-        </section>
-        <p id="status" role="status"></p>
-      </aside>
     </main>
+
+    <div class="bottom-dock">
+      <div class="scene-notes">
+        <p id="interaction-hint">用鼠标或手指扫过小屋，点亮沿途粒子</p>
+        <div class="credits">
+          <a data-default-credit href="https://sketchfab.com/3d-models/forest-house-52429e4ef7bf4deda1309364a2cda86f">模型 © peachyroyalty</a>
+          <a data-default-credit href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>
+        </div>
+      </div>
+      <details class="control-dock">
+        <summary class="ui-button">设置</summary>
+        <aside class="controls" aria-label="粒子预览设置">
+          <section class="control-section" aria-labelledby="model-controls-title">
+            <h2 id="model-controls-title">模型</h2>
+            <div class="button-row">
+              <input id="model-file" type="file" accept=".glb,model/gltf-binary" hidden>
+              <button id="replace-model" class="ui-button primary" type="button">替换模型</button>
+              <button id="restore-model" class="ui-button" type="button" hidden>恢复小屋</button>
+            </div>
+            <label id="model-parts-control" class="select-control" hidden>
+              <span>显示部件</span>
+              <select id="model-parts"><option value="all">全部</option></select>
+            </label>
+            <div id="animation-controls" class="animation-controls" hidden>
+              <button id="animation-play" class="ui-button" type="button">播放</button>
+              <label class="range-control">
+                <span>动画进度</span>
+                <input id="animation-time" type="range" min="0" step="0.01" value="0">
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section" aria-labelledby="interaction-controls-title">
+            <h2 id="interaction-controls-title">交互</h2>
+            <label class="select-control">
+              <span>互动模式</span>
+              <select id="interaction"><option value="light">滑动点亮</option><option value="scatter">吹散漂浮</option></select>
+            </label>
+            <label class="range-control">
+              <span id="strength-label">亮度</span>
+              <input id="push" type="range" min="0" max="2.5" step="0.05" value="1">
+            </label>
+            <div id="scatter-range-control" class="range-control" hidden>
+              <label for="scatter-range">吹散范围</label><output for="scatter-range" id="scatter-range-value">50%</output>
+              <input id="scatter-range" type="range" min="15" max="100" step="5" value="50">
+            </div>
+          </section>
+
+          <section class="control-section" aria-labelledby="particle-controls-title">
+            <h2 id="particle-controls-title">粒子画面</h2>
+            <label class="select-control">
+              <span>配色</span>
+              <select id="palette"><option value="0">原贴图</option><option value="1">青蓝全息</option></select>
+            </label>
+            <div class="range-control">
+              <label for="density">粒子数量</label><output for="density" id="density-value">自动 · 75,000</output>
+              <input id="density" type="range" min="0" max="75" step="5" value="0">
+            </div>
+            <div class="paired-ranges">
+              <label class="range-control">
+                <span>粒径</span><input id="size" type="range" min="0.65" max="2.5" step="0.05" value="1.15">
+              </label>
+              <label class="range-control">
+                <span>浮动</span><input id="motion" type="range" min="0" max="2.5" step="0.05" value="0.8">
+              </label>
+            </div>
+            <div class="range-control">
+              <label for="auto-rotate">旋转速度</label><output for="auto-rotate" id="rotation-rate">停止</output>
+              <input id="auto-rotate" type="range" min="0" max="3" step="0.1" value="0">
+            </div>
+          </section>
+
+          <section class="control-section" aria-labelledby="record-controls-title">
+            <h2 id="record-controls-title">录像</h2>
+            <div class="button-row">
+              <button id="record-toggle" class="ui-button" type="button" disabled>开始录制</button>
+              <span id="record-time" aria-label="录制时长" hidden>00:00</span>
+              <a id="record-download" class="ui-button" hidden>下载录像</a>
+            </div>
+          </section>
+          <p id="status" role="status"></p>
+        </aside>
+      </details>
+    </div>
   </div>
 </body>
 </html>
