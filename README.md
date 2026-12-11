@@ -1,16 +1,20 @@
-# GLB 粒子工作台 · GLB Particle Studio
+# GLB Particle Studio
 
-一个可以离线打开的 GLB 粒子预览，用 Three.js、WebGPU 和 TSL 实现。支持替换模型、播放 GLB 动画、交互点亮和吹散、魔法棒光标以及画布录像。浏览器无法启用 WebGPU 时会尝试 WebGL 2。
+[简体中文](README.zh-CN.md)
 
-直接用浏览器打开 `index.html`。点「替换模型」可以加载贴图内嵌的本地 GLB。Three.js 依赖已经打包在项目里。
+GLB Particle Studio turns local GLB models into interactive particle scenes. It runs offline and uses Three.js, WebGPU, and TSL, with a WebGL 2 fallback. You can swap models, play embedded animations, sweep over particles to light them up or scatter them, use a magic wand cursor, and record the canvas.
 
-## 粒子效果参考
+## Getting started
 
-- [Hologram Particles VFX 在线演示](https://hologram-particles.vercel.app/) 展示了模型表面采样、粒子吹散与回弹，以及鼠标扫过后的高亮效果。
-- [Cortiz 的开源项目](https://github.com/cortiz2894/hologram-particles) 标注原始设计与概念来自 [Igloo Inc.](https://igloo.inc/)。
+Open `index.html` in a browser. Click **替换模型** (Replace Model) to load a local GLB with embedded textures. Three.js is included in the project.
 
-## 素材授权
+## Particle effect references
 
-默认小屋的粒子数据和预览图由 peachyroyalty 的 [Forest House](https://sketchfab.com/3d-models/forest-house-52429e4ef7bf4deda1309364a2cda86f) 转制。原模型经表面采样、重新着色和渲染。原模型及这些衍生素材遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，限非商业使用。
+- [Hologram Particles VFX live demo](https://hologram-particles.vercel.app/) demonstrates surface sampling, particle scattering and spring-back, and cursor-driven highlights.
+- [Cortiz's open-source implementation](https://github.com/cortiz2894/hologram-particles) credits [Igloo Inc.](https://igloo.inc/) for the original design and concept.
 
-Three.js r182 使用 MIT 授权，见 [vendor/THREE-LICENSE.txt](vendor/THREE-LICENSE.txt)。
+## Asset licenses
+
+The default particle data and preview image are derived from [Forest House](https://sketchfab.com/3d-models/forest-house-52429e4ef7bf4deda1309364a2cda86f) by peachyroyalty. The model was surface-sampled, recolored, and rendered as particles. The original model and these derived assets are licensed for noncommercial use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Three.js r182 is available under the MIT License. See [vendor/THREE-LICENSE.txt](vendor/THREE-LICENSE.txt).
