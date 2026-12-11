@@ -1,4 +1,4 @@
-# Forest House Particle Preview
+# GLB 粒子工作台 · GLB Particle Studio
 
 一个可以离线打开的 GLB 粒子预览，用 Three.js、WebGPU 和 TSL 实现。支持替换模型、播放 GLB 动画、交互点亮和吹散、魔法棒光标以及画布录像。浏览器无法启用 WebGPU 时会尝试 WebGL 2。
 
